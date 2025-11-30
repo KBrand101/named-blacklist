@@ -47,6 +47,8 @@ func (providerdomainList) GetDomainList(d providerDefinition) ([]entry, error) {
 			continue
 		}
 
+		domain = clean(scanner.Text())
+
 		entries = append(entries, entry{
 			Domain:   domain,
 			Comments: []string{d.Name},
@@ -54,4 +56,11 @@ func (providerdomainList) GetDomainList(d providerDefinition) ([]entry, error) {
 	}
 
 	return entries, nil
+}
+
+func clean(str string) string {
+	str = strings.ReplaceAll(str, "|", "")
+	str = strings.ReplaceAll(str, "^", "")
+
+	return str
 }
